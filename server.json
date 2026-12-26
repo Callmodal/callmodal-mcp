@@ -1,0 +1,58 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.callmodal/mcp",
+  "title": "CallModal",
+  "description": "Place and manage AI phone calls, read transcripts, and edit conversational pathways.",
+  "version": "0.1.1",
+  "websiteUrl": "https://docs.callmodal.com/sdks/mcp/",
+  "repository": {
+    "url": "https://github.com/Callmodal/callmodal-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.callmodal.com/v1/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "'Bearer ' followed by a CallModal API key with the mcp scope and the scopes of the tools you use",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "pypi",
+      "registryBaseUrl": "https://pypi.org",
+      "identifier": "cm-mcp",
+      "version": "0.1.1",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "CALLMODAL_API_KEY",
+          "description": "CallModal API key the server acts with",
+          "isRequired": true,
+          "isSecret": true
+        },
+        {
+          "name": "CALLMODAL_BASE_URL",
+          "description": "API base URL (default https://api.callmodal.com)",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "CALLMODAL_ORG_ID",
+          "description": "Org or sub-account id to act in (sent as X-CM-Org-Id)",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    }
+  ]
+}
